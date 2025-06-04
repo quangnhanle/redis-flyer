@@ -1,0 +1,7 @@
+# Binaries
+*.exe
+redis-go
+
+# RDB files produced at runtime
+redis-data/dump.rdb
+redis-data/replica/
