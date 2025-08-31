@@ -38,6 +38,24 @@ redis-cli -p 6379 SET hello world
 redis-cli -p 6379 GET hello
 ```
 
+## Development
+
+Common tasks are wired up in the `Makefile`:
+
+```sh
+make build   # build the ./redis-go binary
+make run     # run the server on the default port
+make test    # go test ./...
+make vet     # go vet ./...
+```
+
+To try replication locally, start a master and point a replica at it:
+
+```sh
+make run                                        # master on 6379
+make run-replica PORT=6380 MASTER="localhost 6379"
+```
+
 ## Architecture
 
 ```text
